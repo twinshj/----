@@ -32,6 +32,8 @@ MYSQL = {
 
 # ---- 외부 API ----
 KOPIS_API_KEY = os.getenv("KOPIS_API_KEY", "")
+# 카카오맵 JavaScript 키 (developers.kakao.com → 내 애플리케이션 → 앱 키)
+KAKAO_JS_KEY = os.getenv("KAKAO_JS_KEY", "")
 
 # ---- 인기 점수 가중치 (합 = 1.0 권장, 논문 실험 시 조정) ----
 WEIGHTS = {

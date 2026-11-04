@@ -142,6 +142,7 @@ def meta():
             "SELECT DISTINCT region FROM work WHERE region IS NOT NULL ORDER BY region")],
         "sources": [r["source"] for r in db().query("SELECT DISTINCT source FROM work")],
         "weights": config.WEIGHTS,
+        "kakao_js_key": config.KAKAO_JS_KEY,
         "today": today(),
     })
 
@@ -203,7 +204,8 @@ def list_works():
 @app.get("/api/works/<int:work_id>")
 def work_detail(work_id: int):
     w = db().one(
-        """SELECT w.*, v.name AS venue, v.address AS venue_address
+        """SELECT w.*, v.name AS venue, v.address AS venue_address,
+                  v.lat AS venue_lat, v.lng AS venue_lng
              FROM work w LEFT JOIN venue v ON v.id = w.venue_id WHERE w.id = ?""",
         (work_id,))
     if not w:

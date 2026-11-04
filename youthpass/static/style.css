@@ -150,6 +150,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .links a.pass { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
+/* 가까운 장소 지도 */
+.near-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.near-ctl button, .near-ctl input {
+  height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); font-size: 13px;
+}
+.near-ctl button { cursor: pointer; font-weight: 600; }
+.near-form { display: flex; gap: 6px; flex: 1; min-width: 200px; }
+.near-form input { flex: 1; min-width: 0; }
+.near-map { height: 260px; border-radius: 10px; margin: 6px 0 10px; border: 1px solid var(--line); }
+.near-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.near-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px; border-radius: 10px; background: var(--bg);
+}
+.near-list li:first-child { outline: 1.5px solid var(--accent); }
+.near-list small { color: var(--muted); }
+.near-list .dist { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.near-links { display: flex; gap: 6px; flex-shrink: 0; }
+.near-links a {
+  padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink); text-decoration: none;
+}
+.pin {
+  padding: 3px 8px; border-radius: 999px; background: #fff; color: #1c1b20;
+  border: 1.5px solid #e0532c; font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+.pin.me { background: #e0532c; color: #fff; }
+
 .fb { display: grid; gap: 10px; }
 .stars { display: flex; gap: 2px; }
 .stars button { border: 0; background: none; font-size: 26px; cursor: pointer; color: var(--line); padding: 0 2px; }
