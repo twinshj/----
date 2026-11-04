@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>패스로 뭐 보지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">청년문화예술패스 사용처 추천</p>
+      <h1>패스로 뭐 보지</h1>
+      <p class="lede">지금 예매 가능한 공연·전시·영화를 인기 순으로 모았어요. 내 예매처를 고르면 바로 결제할 수 있는 작품만 보여드려요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="sample-banner" class="banner" hidden>
+      현재 화면은 <b>개발용 샘플 데이터</b>입니다. 실제 작품 정보가 아니며, KOPIS 수집과 패스 적용 목록을 가져오면 대체됩니다.
+    </div>
+
+    <section class="controls" aria-label="필터">
+      <div class="row">
+        <label class="field">
+          <span>내 예매처</span>
+          <select id="f-platform"><option value="">전체 예매처</option></select>
+        </label>
+        <label class="field">
+          <span>지역</span>
+          <select id="f-region"><option value="">전국</option></select>
+        </label>
+        <label class="field grow">
+          <span>작품 검색</span>
+          <input id="f-q" type="search" placeholder="제목으로 찾기">
+        </label>
+      </div>
+      <div class="row between">
+        <div id="f-genre" class="chips" role="group" aria-label="장르"></div>
+        <div class="seg" role="group" aria-label="정렬">
+          <button data-sort="popular" class="on">인기순</button>
+          <button data-sort="ending">마감 임박</button>
+          <button data-sort="price">낮은 가격</button>
+        </div>
+      </div>
+      <label class="toggle">
+        <input id="f-pass" type="checkbox" checked>
+        <span>패스 결제 가능한 작품만</span>
+      </label>
+    </section>
+
+    <p id="result-count" class="count"></p>
+    <ol id="list" class="list"></ol>
+    <p id="empty" class="empty" hidden>조건에 맞는 작품이 없어요. 필터를 조금 풀어 보세요.</p>
+  </main>
+
+  <dialog id="detail" class="detail">
+    <button class="close" aria-label="닫기" data-close>×</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="foot wrap">
+    인기 점수 = 예매 순위·최근 상승세·이용자 평점·패스 이용 응답을 가중 합산한 값입니다.
+    결제 전 예매처에서 패스 적용 여부를 꼭 다시 확인하세요.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
